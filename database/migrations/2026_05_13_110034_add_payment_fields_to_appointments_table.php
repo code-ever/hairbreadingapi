@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('apointments', function (Blueprint $table) {
+            $table->string('payment_status')->default('pending');
+            $table->string('payment_method')->nullable();
+            $table->string('stripe_payment_intent')->nullable();
+            $table->string('stripe_session_id')->nullable();
+            $table->string('transaction_id')->nullable();
+            $table->string('currency')->default('usd');
+            $table->timestamp('paid_at')->nullable();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('appointments', function (Blueprint $table) {
+            $table->dropColumn([
+                'payment_status',
+                'payment_method',
+                'stripe_payment_intent',
+                'stripe_session_id',
+                'transaction_id',
+                'currency',
+                'paid_at',
+            ]);
+        });
+    }
+};
